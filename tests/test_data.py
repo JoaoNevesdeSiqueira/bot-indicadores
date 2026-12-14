@@ -9,6 +9,21 @@ from bot.data import TemporaryError, collect, database, fetch, read, windows
 day = date(2025, 1, 1)
 
 
+def test_monthly_boundary():
+    payload = [
+        {"data": "01/01/2025", "valor": "0.33"},
+        {"data": "01/02/2025", "valor": "0.7"},
+    ]
+    with httpx.Client(
+        transport=httpx.MockTransport(lambda r: httpx.Response(200, json=payload))
+    ) as c:
+        assert [
+            p.data for p in fetch(c, 433, date(2025, 1, 15), date(2025, 2, 10))
+        ] == [date(2025, 2, 1)]
+        with pytest.raises(ValueError):
+            fetch(c, 1, date(2025, 1, 15), date(2025, 2, 10))
+
+
 def test_ranges():
     ranges = list(windows(date(2000, 2, 29), day))
     assert len(ranges) == 3 and ranges[-1][-1] == day

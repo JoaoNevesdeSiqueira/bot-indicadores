@@ -111,6 +111,9 @@ def fetch(client, code, start, end):
             if not isinstance(payload, list):
                 raise ValueError("Formato inesperado")
             points = [Point.model_validate(v) for v in payload]
+            # SGS rounds the first month of IPCA down even for a mid-month filter.
+            if code == 433 and start.day != 1:
+                points = [p for p in points if p.data != start.replace(day=1)]
             if any(not start <= v.data <= end for v in points):
                 raise ValueError("Data fora do filtro")
             return points
