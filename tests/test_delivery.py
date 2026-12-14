@@ -122,6 +122,11 @@ def test_files(sample, settings):
     assert book["Dólar"]["B3"].value == 5.25
     assert book["Selic"]["A2"].value.date() == start
     assert book["IPCA"].freeze_panes == "A2"
+    for i, sheet in enumerate(book.worksheets[1:], 5):
+        link = book["Resumo"].cell(i, 1).hyperlink
+        assert link.location == f"'{sheet.title}'!A1" and link.target is None
+        assert sheet["D1"].hyperlink.location == "Resumo!A1"
+        assert sheet["D1"].hyperlink.target is None
     with ZipFile(path) as z:
         assert z.testzip() is None
         assert len([f for f in z.namelist() if f.startswith("xl/charts/chart")]) == 3

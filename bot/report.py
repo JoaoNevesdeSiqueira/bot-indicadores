@@ -11,6 +11,7 @@ from openpyxl import Workbook
 from openpyxl.chart import BarChart, LineChart, Reference
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
+from openpyxl.worksheet.hyperlink import Hyperlink
 
 from bot.data import SERIES
 from bot.summary import describe
@@ -145,7 +146,9 @@ def workbook(df, settings, start, end, path):
                 bold=cell.column == 1,
             )
             cell.alignment = Alignment(vertical="center", indent=1)
-        home.cell(i, 1).hyperlink = f"#'{SHEETS[code]}'!A1"
+        home.cell(i, 1).hyperlink = Hyperlink(
+            ref=f"A{i}", location=f"'{SHEETS[code]}'!A1"
+        )
         ws = book.create_sheet(SHEETS[code])
         ws.sheet_properties.tabColor = COLORS[code]
         ws.sheet_view.showGridLines = False
@@ -162,7 +165,7 @@ def workbook(df, settings, start, end, path):
                     ws.cell(index, col).fill = PatternFill("solid", fgColor="EDF4F7")
         ws.auto_filter.ref = ws.dimensions
         ws["D1"] = "Voltar ao resumo"
-        ws["D1"].hyperlink = "#Resumo!A1"
+        ws["D1"].hyperlink = Hyperlink(ref="D1", location="Resumo!A1")
         ws["D1"].style = "Hyperlink"
         if ws.max_row > 1:
             chart = BarChart() if code == 433 else LineChart()
