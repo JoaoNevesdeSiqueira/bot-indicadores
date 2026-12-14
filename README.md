@@ -2,6 +2,10 @@
 
 Automação em Python para acompanhar o dólar comercial, a meta Selic e o IPCA sem copiar cotações para uma planilha todos os dias. O robô consulta o Banco Central, atualiza o histórico local e gera um boletim em Excel e PNG. O envio por Telegram é opcional.
 
+[![Testes e Docker](https://github.com/JoaoNevesdeSiqueira/bot-indicadores/actions/workflows/test.yml/badge.svg?branch=main)](https://github.com/JoaoNevesdeSiqueira/bot-indicadores/actions/workflows/test.yml)
+
+**Amostra de 14/12/2026** · [Ver os gráficos](docs/img/indicadores-2026-12-14.png) · [Baixar a planilha Excel](https://github.com/JoaoNevesdeSiqueira/bot-indicadores/raw/main/docs/indicadores-2026-12-14.xlsx)
+
 [![Python 3.13](https://img.shields.io/badge/Python-3.13-286692)](pyproject.toml) [![SQLite](https://img.shields.io/badge/SQLite-SQLAlchemy-156760)](bot/data.py) [![Licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-285743)](LICENSE) · [English](README.en.md)
 
 ![Prévia da saída local de 14/12/2026, sem envio](docs/img/previa.gif)
@@ -93,7 +97,7 @@ uv run ruff format --check .
 uv run pytest -q --cov=bot --cov-report=term --cov-report=xml --cov-fail-under=80
 ```
 
-Nos [testes](tests/), o pytest-socket bloqueia conexões e o HTTPX recebe respostas simuladas. O [CI](.github/workflows/test.yml) separa esses testes da coleta agendada. Em 14/12/2026, a instalação local limpa passou em 23 testes com cobertura de 93,41%. Duas coletas reais do mesmo período mantiveram 625 observações, incluindo 249 cotações, 365 metas diárias e 11 referências mensais. O envio real e a execução hospedada dependem da configuração do operador.
+Nos [testes](tests/), o pytest-socket bloqueia conexões e o HTTPX recebe respostas simuladas. O [CI](.github/workflows/test.yml) separa esses testes da coleta agendada. Em 14/12/2026, a instalação local limpa passou em 23 testes com cobertura de 93,42%. Duas coletas reais do mesmo período mantiveram 625 observações, incluindo 249 cotações, 365 metas diárias e 11 referências mensais. A [execução manual no GitHub Actions](https://github.com/JoaoNevesdeSiqueira/bot-indicadores/actions/runs/49400417191) reproduziu os valores das quatro abas. O envio pelo Telegram depende de configuração e foi testado com respostas simuladas.
 
 ## Próximas melhorias
 
