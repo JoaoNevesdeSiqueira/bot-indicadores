@@ -9,6 +9,24 @@ from bot.data import TemporaryError, collect, database, fetch, read, windows
 day = date(2025, 1, 1)
 
 
+def test_daily_rejects_partial_batch(tmp_path):
+    db = database(tmp_path)
+
+    def respond(request):
+        return httpx.Response(
+            200,
+            json=[]
+            if ".433/" in request.url.path
+            else [dict(data="01/01/2025", valor="5")],
+        )
+
+    with httpx.Client(transport=httpx.MockTransport(respond)) as c:
+        with pytest.raises(ValueError, match="incompleta"):
+            collect(db, c, day, day, require_all=True)
+        assert read(db, day, day).empty
+        assert collect(db, c, day, day) == 2
+
+
 def test_monthly_boundary():
     payload = [
         {"data": "01/01/2025", "valor": "0.33"},

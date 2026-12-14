@@ -21,6 +21,7 @@ from sqlalchemy import (
     select,
 )
 from sqlalchemy.dialects.sqlite import insert
+from sqlalchemy.pool import NullPool
 from tenacity import (
     Retrying,
     retry_if_exception_type,
@@ -131,12 +132,14 @@ points = Table(
 
 def database(folder):
     folder.mkdir(parents=True, exist_ok=True)
-    engine = create_engine(URL.create("sqlite", database=str(folder / "sgs.sqlite")))
+    engine = create_engine(
+        URL.create("sqlite", database=str(folder / "sgs.sqlite")), poolclass=NullPool
+    )
     metadata.create_all(engine)
     return engine
 
 
-def collect(engine, client, start, end):
+def collect(engine, client, start, end, require_all=False):
     batch = {}
     for code in SERIES:
         for left, right in windows(start, end):
@@ -147,6 +150,8 @@ def collect(engine, client, start, end):
                 if key in batch and batch[key] != point.valor:
                     raise ValueError("Valores conflitantes")
                 batch[key] = point.valor
+    if require_all and {key[0] for key in batch} != set(SERIES):
+        raise ValueError("Coleta incompleta. A execução diária exige todas as séries.")
     if batch:
         stmt = insert(points)
         with engine.begin() as conn:
