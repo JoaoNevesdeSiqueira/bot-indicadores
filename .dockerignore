@@ -1,0 +1,6 @@
+*
+!pyproject.toml
+!uv.lock
+!bot
+!bot/*.py
+bot/__pycache__

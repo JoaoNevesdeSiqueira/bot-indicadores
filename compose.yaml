@@ -1,0 +1,22 @@
+services:
+  bot:
+    build: .
+    volumes:
+      - ./saida:/app/saida
+    environment:
+      USD_LIMIT: ${USD_LIMIT:-}
+      SELIC_LIMIT: ${SELIC_LIMIT:-}
+      IPCA_LIMIT: ${IPCA_LIMIT:-}
+    command: ["coletar", "--exigir-todas"]
+  report:
+    build: .
+    depends_on:
+      bot:
+        condition: service_completed_successfully
+    volumes:
+      - ./saida:/app/saida
+    environment:
+      USD_LIMIT: ${USD_LIMIT:-}
+      SELIC_LIMIT: ${SELIC_LIMIT:-}
+      IPCA_LIMIT: ${IPCA_LIMIT:-}
+    command: ["relatorio"]
