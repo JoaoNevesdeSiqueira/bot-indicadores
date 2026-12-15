@@ -1,4 +1,4 @@
-# Indicadores econômicos
+# ![Indicadores econômicos](docs/img/cover.svg)
 
 Automação em Python para acompanhar o dólar comercial, a meta Selic e o IPCA sem copiar cotações para uma planilha todos os dias. O robô consulta o Banco Central, atualiza o histórico local e gera um boletim em Excel e PNG. O envio por Telegram é opcional.
 

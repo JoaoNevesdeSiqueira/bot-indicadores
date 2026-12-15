@@ -1,4 +1,4 @@
-# Brazilian economic indicators
+# ![Brazilian economic indicators](docs/img/cover-en.svg)
 
 [View the charts](docs/img/indicadores-2026-12-14.png) · [Download the Excel sample](https://github.com/JoaoNevesdeSiqueira/bot-indicadores/raw/main/docs/indicadores-2026-12-14.xlsx)
 

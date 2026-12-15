@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300" role="img" aria-label="Brazilian economic indicators">
+<defs>
+<linearGradient id="color" x2="1" y2="1"><stop stop-color="#84f5a3"/><stop offset="1" stop-color="#38caff"/></linearGradient>
+<linearGradient id="depth" x2=".85" y2="1"><stop stop-color="#102747"/><stop offset="1" stop-color="#38caff" stop-opacity=".56"/></linearGradient>
+<radialGradient id="sky" cx="80%" cy="45%" r="62%"><stop stop-color="#38caff" stop-opacity=".27"/><stop offset="1" stop-color="#0b1426" stop-opacity="0"/></radialGradient>
+<pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.35" fill="#84f5a3" opacity=".28"/></pattern>
+<clipPath id="frame"><rect width="1080" height="300" rx="20"/></clipPath>
+<style>
+.halo{opacity:.25}
+@media (prefers-reduced-motion:no-preference){
+.halo{animation:blink 3s ease-in-out infinite}
+.signal{animation:flow 6s linear infinite}
+}
+@keyframes flow{to{stroke-dashoffset:-360}}
+@keyframes blink{50%{opacity:.52}}
+</style>
+</defs>
+<g clip-path="url(#frame)" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="1080" height="300" rx="0" fill="#0b1426" stroke="none" stroke-width="2"/><rect x="0" y="0" width="1080" height="300" rx="0" fill="url(#sky)" stroke="none" stroke-width="2"/><rect x="644" y="0" width="436" height="300" rx="0" fill="url(#dots)" stroke="none" stroke-width="2"/>
+<path d="M604 0l55 55h82l51 51" stroke="#38caff" stroke-width="2" fill="none" opacity=".35"/><path d="M604 0l55 55h82l51 51" stroke="#38caff" stroke-width="3" fill="none" class="signal" stroke-dasharray="18 342" style="animation-delay:-0s"/><path d="M560 300l73-73h74l65-65" stroke="#38caff" stroke-width="2" fill="none" opacity=".35"/><path d="M560 300l73-73h74l65-65" stroke="#84f5a3" stroke-width="3" fill="none" class="signal" stroke-dasharray="18 342" style="animation-delay:-1.6s"/><path d="M1080 80h-60l-59 59" stroke="#38caff" stroke-width="2" fill="none" opacity=".35"/><path d="M1080 80h-60l-59 59" stroke="#38caff" stroke-width="3" fill="none" class="signal" stroke-dasharray="18 342" style="animation-delay:-3.2s"/><path d="M1080 260h-65l-77-77" stroke="#38caff" stroke-width="2" fill="none" opacity=".35"/><path d="M1080 260h-65l-77-77" stroke="#84f5a3" stroke-width="3" fill="none" class="signal" stroke-dasharray="18 342" style="animation-delay:-4.800000000000001s"/>
+<circle opacity=".35" cx="857" cy="150" r="131" fill="none" stroke="#38caff" stroke-width="1.4"/>
+<g transform="translate(857 150)"><g ><path d="M-136 85h272" stroke="#38caff" stroke-width="1" fill="none" opacity=".3" stroke-dasharray="5 7"/><path d="M-136 37h272" stroke="#38caff" stroke-width="1" fill="none" opacity=".3" stroke-dasharray="5 7"/><path d="M-136 -11h272" stroke="#38caff" stroke-width="1" fill="none" opacity=".3" stroke-dasharray="5 7"/><path d="M-136 -59h272" stroke="#38caff" stroke-width="1" fill="none" opacity=".3" stroke-dasharray="5 7"/><rect x="-132" y="46" width="21" height="40" rx="5" fill="url(#depth)" stroke="#38caff" stroke-width="1.4"/><rect x="-98" y="10" width="21" height="76" rx="5" fill="url(#depth)" stroke="#38caff" stroke-width="1.4"/><rect x="-64" y="31" width="21" height="55" rx="5" fill="url(#depth)" stroke="#38caff" stroke-width="1.4"/><rect x="-30" y="-32" width="21" height="118" rx="5" fill="url(#depth)" stroke="#38caff" stroke-width="1.4"/><rect x="4" y="0" width="21" height="86" rx="5" fill="url(#depth)" stroke="#38caff" stroke-width="1.4"/><rect x="38" y="20" width="21" height="66" rx="5" fill="url(#depth)" stroke="#38caff" stroke-width="1.4"/><rect x="72" y="-37" width="21" height="123" rx="5" fill="url(#depth)" stroke="#38caff" stroke-width="1.4"/><rect x="106" y="-66" width="21" height="152" rx="5" fill="url(#depth)" stroke="#38caff" stroke-width="1.4"/></g><path d="M-136 25L-77 -34 -18 -10 42 -75 80 -45 135 -97" stroke="#84f5a3" stroke-width="5" fill="none" /><circle cx="-136" cy="25" r="7" fill="#101f3f" stroke="#84f5a3" stroke-width="4"/><circle cx="-77" cy="-34" r="7" fill="#101f3f" stroke="#84f5a3" stroke-width="4"/><circle cx="-18" cy="-10" r="7" fill="#101f3f" stroke="#84f5a3" stroke-width="4"/><circle cx="42" cy="-75" r="7" fill="#101f3f" stroke="#84f5a3" stroke-width="4"/><circle cx="80" cy="-45" r="7" fill="#101f3f" stroke="#84f5a3" stroke-width="4"/><circle cx="135" cy="-97" r="7" fill="#101f3f" stroke="#84f5a3" stroke-width="4"/><g class="halo"><circle cx="135" cy="-97" r="13" fill="#84f5a3" stroke="none" stroke-width="2"/></g><circle cx="135" cy="-97" r="5" fill="#84f5a3" stroke="none" stroke-width="2"/></g>
+<g font-family="Arial,Helvetica,sans-serif" font-weight="700">
+<rect x="54" y="44" width="34" height="5" rx="2" fill="url(#color)" stroke="none" stroke-width="2"/>
+<text x="102" y="54" font-size="26" letter-spacing="1.5" fill="#84f5a3">USD/BRL • SELIC • IPCA</text>
+<text x="50" y="135" font-size="62" letter-spacing="-2" fill="#f5f8ff">Brazilian economic</text>
+<text x="50" y="202" font-size="62" letter-spacing="-2" fill="#84f5a3">indicators</text>
+</g>
+<path d="M54 248h330l16-16h68" stroke="#38caff" stroke-width="2" fill="none" opacity=".42"/><circle cx="468" cy="232" r="4" fill="#38caff" stroke="none" stroke-width="2"/><g class="halo"><circle cx="54" cy="248" r="13" fill="#84f5a3" stroke="none" stroke-width="2"/></g><circle cx="54" cy="248" r="5" fill="#84f5a3" stroke="none" stroke-width="2"/>
+</g>
+</svg>
